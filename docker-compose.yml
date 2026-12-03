@@ -1,0 +1,41 @@
+services:
+  db:
+    # The dump was made with MariaDB 10.0.22 (the MySQL drop-in of that time).
+    image: mariadb:10.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: florensia
+      MYSQL_USER: florensia
+      MYSQL_PASSWORD: florensia
+    volumes:
+      - db-data:/var/lib/mysql
+      # Imported on first start only (empty volume). The file is a plain gzipped SQL dump.
+      - ./db_florensia_2015-12-13.tar.gz:/docker-entrypoint-initdb.d/01-florensia.sql.gz:ro
+      - ./docker/02-localhost.sql:/docker-entrypoint-initdb.d/02-localhost.sql:ro
+    ports:
+      - "127.0.0.1:3306:3306"
+
+  web:
+    build:
+      context: ./docker
+      args:
+        # must match your host user (id -u / id -g)
+        UID: 1000
+        GID: 1000
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: florensia
+      DB_USER: florensia
+      DB_PASSWORD: florensia
+      APP_URL: http://localhost:8080
+      FORUM_URL: http://localhost:8080/forum
+      COOKIE_DOMAIN: ""
+    volumes:
+      - ./:/var/www/florensia
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  db-data:

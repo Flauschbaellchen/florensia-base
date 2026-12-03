@@ -1,6 +1,6 @@
 <?PHP
 
-if (!preg_match('/(noxx|florensia-base\.com)/i', $_SERVER['HTTP_REFERER'])) die;
+if (!preg_match('/(noxx|florensia-base\.com|localhost)/i', $_SERVER['HTTP_REFERER'])) die;
 require_once("./confg.php");
 
 if (isset($_GET['picture'])) {

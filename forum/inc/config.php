@@ -11,9 +11,9 @@ $config['database']['type'] = 'mysqli';
 $config['database']['database'] = 'florensia';
 $config['database']['table_prefix'] = 'forum_';
 
-$config['database']['hostname'] = 'localhost';
-$config['database']['username'] = 'florensia';
-$config['database']['password'] = 'xxxxx';
+$config['database']['hostname'] = getenv('DB_HOST') ?: 'localhost';
+$config['database']['username'] = getenv('DB_USER') ?: 'florensia';
+$config['database']['password'] = getenv('DB_PASSWORD') ?: 'xxxxx';
 
 
 /**

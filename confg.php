@@ -1,11 +1,11 @@
 <?PHP
 
-$cfg['dbhost'] = 'localhost';
-$cfg['dbname'] = 'florensia';
-$cfg['dbuser'] = 'xxx';
-$cfg['dbpasswd'] = 'xxx';
+$cfg['dbhost'] = getenv('DB_HOST') ?: 'localhost';
+$cfg['dbname'] = getenv('DB_NAME') ?: 'florensia';
+$cfg['dbuser'] = getenv('DB_USER') ?: 'xxx';
+$cfg['dbpasswd'] = getenv('DB_PASSWORD') ?: 'xxx';
 
-$cfg['root'] = "http://localhost/florensia";
+$cfg['root'] = getenv('APP_URL') ?: "http://localhost/florensia";
 $cfg['root_abs'] = "/var/www/florensia";
 $cfg['downloads_abs'] = "/var/www/florensia";
 
@@ -23,7 +23,7 @@ $cfg['language_rel'] = $cfg['root']."/language";
 
 $cfg['fonts_abs'] = $cfg['root_abs']."/fonts";
 
-$cfg['signatureurl'] = "http://localhost/florensia/signature.php?sig=";
+$cfg['signatureurl'] = $cfg['root']."/signature.php?sig=";
 $cfg['signature_abs'] = $cfg['root_abs']."/signature";
 $cfg['signature_rel'] = $cfg['root']."/signature";
 
@@ -56,7 +56,7 @@ $cfg['maptoolcolors'] = array(
 "255,255,255",
 "176,176,176");
 
-$cfg['forumurl'] = "http://forum.florensia-base.com";
+$cfg['forumurl'] = getenv('FORUM_URL') ?: "http://forum.florensia-base.com";
 $cfg['forum'] = $cfg['root_abs']."/forum";
 $cfg['cache'] = false;
 
